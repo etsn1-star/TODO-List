@@ -1,9 +1,30 @@
-import Button from "../Button/Button";
-const Input = () => (
-  <div>
-    <input type="text" />
-    <Button text="Salvar" onClick={() => console.log("Teste")} />
-  </div>
-);
+import { useEffect, useState } from "react";
+import type { IfunctionInput } from "../../Types";
+
+import SaveButton from "../Buttons/SaveButton";
+
+const Input = ({ onChange }: IfunctionInput) => {
+  const [value, setValue] = useState("");
+
+  return (
+    <div>
+      <input type="text" value={value} onChange={handleChange} />
+      <SaveButton text="Salvar" onClick={addTask} />
+    </div>
+  );
+
+  function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
+    setValue(e.target.value);
+  }
+
+  function addTask() {
+    if (value !== "") {
+      onChange(value.trim());
+      setValue("");
+    } else {
+      alert("Digite alguma coisa primeiro!");
+    }
+  }
+};
 
 export default Input;
