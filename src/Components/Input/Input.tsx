@@ -8,7 +8,12 @@ const Input = ({ onChange }: IfunctionInput) => {
 
   return (
     <div>
-      <input type="text" value={value} onChange={handleChange} />
+      <input
+        type="text"
+        value={value}
+        onChange={handleChange}
+        onKeyDown={handleKeyDown}
+      />
       <SaveButton text="Salvar" onClick={addTask} />
     </div>
   );
@@ -23,6 +28,12 @@ const Input = ({ onChange }: IfunctionInput) => {
       setValue("");
     } else {
       alert("Digite alguma coisa primeiro!");
+    }
+  }
+
+  function handleKeyDown(e: React.KeyboardEvent<HTMLInputElement>) {
+    if (e.key === "Enter") {
+      addTask();
     }
   }
 };

@@ -1,7 +1,8 @@
 import Button from "../Buttons/Button";
 import type { IListProps } from "../../Types";
+import { useState } from "react";
 
-const List = ({ task, onClick }: IListProps) => (
+const List = ({ task, onClick, onToggle }: IListProps) => (
   <ul>
     {task.map((item) => (
       <li key={item.id}>
@@ -11,17 +12,17 @@ const List = ({ task, onClick }: IListProps) => (
             <input
               type="checkbox"
               checked={item.done}
-              onChange={() => !item.done}
+              onChange={() => onToggle(item.id)}
             />
             <Button text="Apagar" onClick={onClick} id={item.id} />
           </>
         ) : (
           <>
-            {item.text}{" "}
+            {item.text}
             <input
               type="checkbox"
               checked={item.done}
-              onChange={() => !item.done}
+              onChange={() => onToggle(item.id)}
             />
             <Button text="Apagar" onClick={onClick} id={item.id} />
           </>

@@ -11,7 +11,7 @@ export function App() {
   return (
     <>
       <Input onChange={handleInputChange} />
-      <List task={task} onClick={deleteTask} />
+      <List task={task} onClick={deleteTask} onToggle={onToggle} />
     </>
   );
 
@@ -24,5 +24,13 @@ export function App() {
       ...prev,
       { id: prev.length + 1, text: value, done: false },
     ]);
+  }
+
+  function onToggle(id: number) {
+    setTask((prev) =>
+      prev.map((item) =>
+        item.id === id ? { ...item, done: !item.done } : item,
+      ),
+    );
   }
 }

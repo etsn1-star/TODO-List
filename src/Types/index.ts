@@ -18,6 +18,7 @@ export interface ISaveButtonProps {
 export interface IListProps {
   task: ITask[];
   onClick: (id: number) => void;
+  onToggle: (id: number) => void;
 }
 
 export interface IfunctionInput {
